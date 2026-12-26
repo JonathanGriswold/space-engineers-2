@@ -47,6 +47,9 @@ if (-not (Test-Path $built)) { throw "No build output at $built" }
 New-Item -ItemType Directory -Force $deployDir | Out-Null
 Copy-Item (Join-Path $repo "bin\Debug\*.dll") $deployDir -Force   # plugin + 0Harmony.dll
 Copy-Item (Join-Path $repo "bin\Debug\*.pdb") $deployDir -Force -ErrorAction SilentlyContinue
+$models = Join-Path $repo "bin\Debug\Content"   # not in the repository, see README
+if (Test-Path $models) { Copy-Item $models $deployDir -Recurse -Force }
+else { Write-Host "No Content folder: the terminals will look like the game's own blocks. Art\build.ps1 makes their models." -ForegroundColor Yellow }
 Write-Host "Deployed: $deployed"
 Write-Host "Plugin log: $env:APPDATA\SpaceEngineers2\BlueprintTerminal\"
 Write-Host "Game log:   $env:APPDATA\SpaceEngineers2\Temp\Logs\"

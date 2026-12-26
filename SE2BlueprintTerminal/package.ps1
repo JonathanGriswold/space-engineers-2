@@ -1,5 +1,5 @@
 # Builds Release and zips a package a player can run without building anything:
-#   SE2BlueprintTerminal.dll, 0Harmony.dll, launch.cmd (double-click), launch.ps1, find-game.ps1, README.md, 0Harmony-LICENSE.txt,
+#   SE2BlueprintTerminal.dll, Content\ (models and icons), 0Harmony.dll, launch.cmd (double-click), launch.ps1, find-game.ps1, README.md, 0Harmony-LICENSE.txt,
 #   built-for.txt (the game build it was compiled against - the launcher won't pick an older one)
 # Output: dist\SE2BlueprintTerminal_v<version>.zip
 param([string]$Version = "0.1.0")
@@ -17,6 +17,9 @@ New-Item -ItemType Directory -Force $stage | Out-Null
 
 Copy-Item (Join-Path $repo "bin\Release\$name.dll") $stage
 Copy-Item (Join-Path $repo "bin\Release\0Harmony.dll") $stage
+$models = Join-Path $repo "bin\Release\Content"   # not in the repository, see README
+if (Test-Path $models) { Copy-Item $models $stage -Recurse }
+else { Write-Host "No Content folder: in this zip the terminals look like the game's own blocks. Art\build.ps1 makes their models." -ForegroundColor Yellow }
 Copy-Item (Join-Path $repo "tools\launch.cmd") $stage
 Copy-Item (Join-Path $repo "tools\launch.ps1") $stage
 Copy-Item (Join-Path $repo "tools\find-game.ps1") $stage

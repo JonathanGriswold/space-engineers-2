@@ -4,3 +4,7 @@ dist/
 .vs/
 *.user
 Game2Dir.local.props
+Art/work/
+__pycache__/
+# The terminals' models contain meshes from Keen's Mod SDK, so they aren't published. See README, "The models are not in the repository".
+/Content/

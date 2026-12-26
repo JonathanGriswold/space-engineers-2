@@ -78,4 +78,9 @@
     </Reference>
   </ItemGroup>
 
+  <!-- The terminals' models and icons (made by Art\build.ps1) go next to the DLL. -->
+  <ItemGroup>
+    <None Update="Content\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

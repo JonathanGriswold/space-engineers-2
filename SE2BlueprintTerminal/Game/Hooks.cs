@@ -12,13 +12,14 @@ namespace SE2BlueprintTerminal.Game;
 [FeatureDeclarations]
 internal static class Hooks
 {
-    public static Feature Block = null!, Unlock = null!, NoContainer = null!, Network = null!, Tab = null!;
+    public static Feature Block = null!, Unlock = null!, NoContainer = null!, SaveRepair = null!, Network = null!, Tab = null!;
 
     public static void Declare()
     {
         Block = Feature.Define("Blueprint Terminal block", NewBlock.Declare);
         Unlock = Feature.Define("Blueprint Terminal buildable in survival", NewBlock.DeclareUnlock);
         NoContainer = Feature.Define("Blueprint Terminal not listed as a container", NewBlock.DeclareNoContainer);
+        SaveRepair = Feature.Define("Worlds saved without the plugin load again", NewBlock.DeclareSaveRepair);
         Network = Feature.Define("Storage count and production queue", Production.Declare);
         Tab = Feature.Define("Blueprint Terminal tab", TerminalTab.Declare, Network);
     }
